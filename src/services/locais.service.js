@@ -1,5 +1,11 @@
-// SERVIÇO de Local — regras de negócio. Métodos: listar(), criar(dados).
 export class LocaisService {
   constructor(repo) { this.repo = repo; }
-  // TODO: listar(), criar(dados).
+
+  async listar() {
+    return this.repo.listarTodos();
+  }
+
+  async criar({ nome, cidade }) {
+    return this.repo.criar({ nome, cidade });
+  }
 }
