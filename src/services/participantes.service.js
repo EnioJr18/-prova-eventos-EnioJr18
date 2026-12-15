@@ -1,6 +1,15 @@
 import { AppError } from '../utils/appError.js';
-// BÔNUS — SERVIÇO de Participante. Regra: e-mail ÚNICO (senão 409). Método: criar({ nome, email }).
+
 export class ParticipantesService {
   constructor(repo) { this.repo = repo; }
-  // TODO: criar(dados) com a regra de e-mail único.
+
+  async criar({ nome, email }) {
+    if (await this.repo.buscarPorEmail(email)) {
+      throw new AppError('e-mail já cadastrado', 409);
+    }
+
+    const participante = await this.repo.criar({ nome, email });
+    if (!participante) throw new AppError('e-mail já cadastrado', 409);
+    return participante;
+  }
 }
