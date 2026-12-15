@@ -1,7 +1,20 @@
 import { prisma } from '../config/database.js';
-// REPOSITÓRIO de Evento.
-// IMPORTANTE: na listagem, TRAGA JUNTO o local de cada evento (include) — a API e a
-// tela precisam do nome do local. Métodos: listarTodos(), buscarPorId(id), criar(dados).
+
 export class EventosRepositoryPrisma {
-  // TODO: implemente os métodos (lembre do include do local).
+  constructor(client = prisma) { this.client = client; }
+
+  async listarTodos() {
+    return this.client.evento.findMany({
+      include: { local: true },
+      orderBy: { id: 'asc' }
+    });
+  }
+
+  async buscarPorId(id) {
+    return this.client.evento.findUnique({ where: { id } });
+  }
+
+  async criar({ titulo, data, vagas, localId }) {
+    return this.client.evento.create({ data: { titulo, data, vagas, localId } });
+  }
 }
